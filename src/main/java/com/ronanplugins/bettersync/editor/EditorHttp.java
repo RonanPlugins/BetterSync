@@ -7,16 +7,16 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 
 /** Protocol transport; contains no Bukkit or scheduler calls. */
-final class EditorHttp {
+public final class EditorHttp {
     private final String website;
     private final String editorPlugin;
     private final String schemaVersion;
-    EditorHttp(String website, String editorPlugin, String schemaVersion) {
+    public EditorHttp(String website, String editorPlugin, String schemaVersion) {
         this.schemaVersion = schemaVersion;
         this.website = EditorClient.validateWebsite(website);
         this.editorPlugin = editorPlugin;
     }
-    JsonObject request(String method, String path, JsonObject body, String syncToken) throws IOException {
+    public JsonObject request(String method, String path, JsonObject body, String syncToken) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(website + path).openConnection();
         connection.setConnectTimeout(5000); connection.setReadTimeout(10000); connection.setInstanceFollowRedirects(false);
         connection.setRequestMethod(method); connection.setRequestProperty("Accept", "application/json");
