@@ -85,3 +85,7 @@ and the deprecated overloads. There is no compatibility layer.
 Run `./mvnw clean verify` with JDK 17. Output targets Java 8. Tests use synthetic
 schemas; building BetterSync requires no consumer repository. Publish a new immutable
 Git tag for each release and verify JitPack before updating consumer dependencies.
+
+## Third-party targets (2.1.0 development)
+
+`EditorHttp` is public for clients whose lifecycle owner differs from their target. `TargetConfigFiles.save(target, companionBackups, bytes)` provides save-only writes with matching numbered backups in both the companion folder and target folder. It deliberately performs no source-baseline comparison and never reloads. Callers own validation, permissions, target version checks and activation suggestions. Existing `EditorClient` behavior is unchanged. The current 2.1.0-SNAPSHOT is a local development dependency; publish an immutable release before updating production consumers.
