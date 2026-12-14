@@ -22,4 +22,17 @@ public class TargetConfigFilesTest {
         try { TargetConfigFiles.save(target,blocked.resolve("backups"),bytes("edited")); fail(); } catch(java.io.IOException expected) { }
         assertArrayEquals(bytes("original"),Files.readAllBytes(target));
     }
+
+    @Test public void fileNamesHaveIndependentBackupSequencesAndMissingFilesCanBeCreated() throws Exception {
+        Path root=Files.createTempDirectory("target-files"), backups=root.resolve("backups");
+        for(String name:new String[]{"kits.yml","motd.txt","messages_en.properties"}) {
+            Path target=root.resolve(name);
+            assertEquals(0,TargetConfigFiles.save(target,backups,bytes("first")).length);
+            Path[] saved=TargetConfigFiles.save(target,backups,bytes("second"));
+            int dot=name.lastIndexOf('.');
+            assertEquals(name.substring(0,dot)+"-1"+name.substring(dot),saved[0].getFileName().toString());
+            assertArrayEquals(bytes("first"),Files.readAllBytes(saved[0]));
+            assertArrayEquals(bytes("first"),Files.readAllBytes(saved[1]));
+        }
+    }
 }
